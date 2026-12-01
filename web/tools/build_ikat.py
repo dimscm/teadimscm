@@ -234,14 +234,15 @@ def tarif_di(strata, tipe_outlet, per_minggu, share_utama=1.0):
     return 0, ""
 
 
-# Berapa zona boleh turun dari zona SPK sebelum cashback LM gugur (program
-# Q4): turun 1 dibayar, turun 2 atau lebih gugur. Buktinya dari form kantor:
-#   LM 600       November: turun 2 GUGUR (TIRTA JAYA A→C, AGEN JJ C→E)
-#   LM 1500+330  Desember: turun 2 GUGUR (S3 dan FIONA YUNITA B→D)
-# Satu-satunya pengecualian: sheet LM 1500+330 November masih membayar turun 2
-# (RIFAI AGEN, LARNO, BINTANG TIMUR, AGEN JJ); di Desember sheet itu sudah
-# seragam dengan LM 600. Program Q3 lebih longgar, lihat tools/cashback.py.
-MAKS_TURUN_ZONA = {"LM 600": 1, "LM 1500+330": 1}
+# Berapa zona boleh turun dari zona SPK sebelum cashback gugur (program Q4):
+# turun 1 dibayar, turun 2 atau lebih gugur — untuk SEMUA produk. Rumus
+# kantor di sheet Desember menuliskannya terang-terangan di keempat produk:
+#   CASHBACK = IF(AND(zona_final > 0, zona_final >= zona_target - 1), tarif, 0)
+# dan data November cocok dengannya (LM 600 TIRTA JAYA, AGEN JJ turun 2 gugur).
+# Satu-satunya pengecualian yang pernah terlihat: sheet LM 1500+330 November
+# masih membayar turun 2. Program Q3 lebih longgar, lihat tools/cashback.py.
+MAKS_TURUN_ZONA = {}
+MAKS_TURUN_BAWAAN = 1
 
 
 def peringkat_zona(strata, tipe_outlet, zona):
@@ -268,10 +269,10 @@ def cashback_model(label, strata, tipe_outlet, total, tgt, share, zona_final, mi
         syarat_ach = label == "Nipis Madu"
     if syarat_ach and total < tgt:
         return 0, zona, 0, "Nipis Madu hanya dibayar kalau target tercapai"
-    if label.startswith("LM") and zona_final:
+    if zona_final:
         atas = peringkat_zona(strata, tipe_outlet, zona_final)
         kini = peringkat_zona(strata, tipe_outlet, zona)
-        if atas and kini and atas - kini > MAKS_TURUN_ZONA.get(label, 1):
+        if atas and kini and atas - kini > MAKS_TURUN_ZONA.get(label, MAKS_TURUN_BAWAAN):
             return 0, "", 0, f"turun {atas - kini} zona dari zona final {zona_final}, gugur"
     return rate, zona, round(total * rate), ""
 

@@ -5,21 +5,25 @@ produk**, dan tiap baris = satu outlet dengan target bulan berjalan, realisasi
 mingguan, kekurangan, serta achievement-nya.
 
 Periode yang sedang tampil: **Desember 2026 (W48–W52, 5 minggu)**, realisasi
-W48 berjalan — 5 produk / 161 outlet, dari `TARGET_DIMAS_DES.xlsx`.
+W48 berjalan — 5 produk / 161 outlet, dari `TARGET_DIMAS_DES_revisi.xlsx`.
 
 > **Program Desember.** Tiap sheet Desember membawa tabel strata sendiri
 > (TPH AP 9356, Nipis Madu AP 9057); pembaca memakainya dan melaporkan bila
 > berbeda dari yang tersimpan — tarifnya sama, yang berubah bonus produk TPH
 > (SO D/C/B/A/A+ 20/40/45/50/75 crt, GROMIN G/F/E 1/5/10), dan itu ikut
-> diperbarui di simulasi harga. Dua aturan berubah dan keduanya dibaca dari
-> angka kantor: **Nipis Madu tidak lagi mensyaratkan target 100%** (dideteksi
-> otomatis: outlet di bawah target tetap dibayar), dan **LM 1500+330 kini
-> gugur di turun 2 zona**, sama seperti LM 600.
+> diperbarui di simulasi harga. **Nipis Madu tidak lagi mensyaratkan target
+> 100%** (dideteksi otomatis dari angka kantor). Rumus kantor Desember juga
+> memperlihatkan aturan gugur turun zona berlaku untuk **semua** produk:
+> `CASHBACK = IF(AND(zona_final > 0, zona_final >= zona_target - 1), tarif, 0)`.
 >
-> **Rumus LM 1500+330 di file membagi 4.** Rata-rata mingguan Desember di
-> sheet LM 1500+330 dibagi 4, padahal bulan ini 5 minggu (sheet LM 600 dan
-> tabel strata sheet itu sendiri memakai 5). Web membagi 5; baris yang
-> zonanya jadi berbeda ditandai dengan sebabnya.
+> **File Desember direvisi.** Di sheet LM 1500+330, sel pembagi rata-rata
+> mingguan `CR5` berisi 4 padahal Desember 5 minggu (sheet LM 600 dan tabel
+> strata sheet itu sendiri memakai 5). Akibatnya rata-rata mingguan dan
+> ACH % sheet itu terlalu tinggi 25%, dan TIMUR JAYA, TK dibayar Rp 270.000
+> padahal belum masuk zona E. `TARGET_DIMAS_DES_revisi.xlsx` hanya mengubah
+> sel itu (4 → 5) dan memperbarui 31 angka turunannya; rumus, format, dan
+> sheet tersembunyi tidak disentuh, dan Excel diminta menghitung ulang saat
+> file dibuka. Web dibangun dari file revisi: 161/161 cocok tanpa koreksi.
 
 > **Status program di kolom KETERANGAN paling kanan.** Form monitoring yang
 > disiapkan sendiri menambah kolom KETERANGAN berisi FIX IKAT TARGET
