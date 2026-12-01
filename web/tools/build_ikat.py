@@ -234,16 +234,14 @@ def tarif_di(strata, tipe_outlet, per_minggu, share_utama=1.0):
     return 0, ""
 
 
-# Berapa zona boleh turun dari zona SPK sebelum cashback LM gugur. Batasnya
-# dari form monitoring resmi November (program Q4), dan kedua sheet LM-nya
-# BERBEDA:
-#   LM 600       turun 1 dibayar, turun 2 GUGUR (TIRTA JAYA A→C, AGEN JJ C→E)
-#   LM 1500+330  turun 2 masih dibayar (RIFAI AGEN, LARNO, BINTANG TIMUR,
-#                AGEN JJ), turun 3 gugur (CV ARSYIKA)
-# AGEN JJ ada di keduanya dan diperlakukan berbeda, jadi ini bisa beda surat
-# program (9046 vs 9047) atau salah rumus di salah satu sheet — belum
-# dikonfirmasi. Web mengikuti hitungan kantor. Program Q3 lihat cashback.py.
-MAKS_TURUN_ZONA = {"LM 600": 1, "LM 1500+330": 2}
+# Berapa zona boleh turun dari zona SPK sebelum cashback LM gugur (program
+# Q4): turun 1 dibayar, turun 2 atau lebih gugur. Buktinya dari form kantor:
+#   LM 600       November: turun 2 GUGUR (TIRTA JAYA A→C, AGEN JJ C→E)
+#   LM 1500+330  Desember: turun 2 GUGUR (S3 dan FIONA YUNITA B→D)
+# Satu-satunya pengecualian: sheet LM 1500+330 November masih membayar turun 2
+# (RIFAI AGEN, LARNO, BINTANG TIMUR, AGEN JJ); di Desember sheet itu sudah
+# seragam dengan LM 600. Program Q3 lebih longgar, lihat tools/cashback.py.
+MAKS_TURUN_ZONA = {"LM 600": 1, "LM 1500+330": 1}
 
 
 def peringkat_zona(strata, tipe_outlet, zona):
@@ -253,7 +251,8 @@ def peringkat_zona(strata, tipe_outlet, zona):
     return urut.index(zona) + 1 if zona in urut else None
 
 
-def cashback_model(label, strata, tipe_outlet, total, tgt, share, zona_final, minggu=None):
+def cashback_model(label, strata, tipe_outlet, total, tgt, share, zona_final, minggu=None,
+                   syarat_ach=None):
     """Cashback berjalan menurut aturan program, dari realisasi saat ini.
 
     Kembalikan (tarif /crt, zona, cashback, catatan aturan yang berlaku).
@@ -263,7 +262,11 @@ def cashback_model(label, strata, tipe_outlet, total, tgt, share, zona_final, mi
     rate, zona = tarif_di(strata, tipe_outlet, total / (minggu or len(WEEK_LABELS)), share)
     if not rate:
         return 0, "", 0, ""
-    if label == "Nipis Madu" and total < tgt:
+    # Nipis Madu Sep–Nov hanya membayar kalau target tercapai; program Desember
+    # (AP 9057) tidak lagi. Pembaca monitoring mendeteksinya dari angka kantor.
+    if syarat_ach is None:
+        syarat_ach = label == "Nipis Madu"
+    if syarat_ach and total < tgt:
         return 0, zona, 0, "Nipis Madu hanya dibayar kalau target tercapai"
     if label.startswith("LM") and zona_final:
         atas = peringkat_zona(strata, tipe_outlet, zona_final)
@@ -590,7 +593,8 @@ def main():
         # supaya simulasi harga di web tidak ikut hilang.
         lama = simulasi_tersimpan()
         if lama:
-            lama["nweek"] = len(WEEK_LABELS)
+            # "nweek" adalah basis tabel di sheet simulasi (4 minggu), bukan
+            # jumlah minggu bulan berjalan — jangan ditimpa.
             data["simulasi"] = lama
             print("  simulasi harga: tidak ada di workbook, dipakai yang tersimpan")
         else:

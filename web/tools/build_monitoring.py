@@ -142,6 +142,36 @@ def pilih_bulan(wb):
     return b, th, minggu
 
 
+def strata_sheet(ws):
+    """Tabel strata yang ikut di sheet (mulai Desember), bila ada.
+
+    Judulnya 'MIN TGT/WK'; kolom di kanannya ZONA/KELAS, tarif cashback (satu
+    atau dua ukuran), dan untuk TPH bonus produk. Kembalikan (tabel tuple per
+    minggu, {zona: bonus crt}) atau (None, {}).
+    """
+    rows = list(ws.iter_rows(values_only=True))
+    for i, r in enumerate(rows[:15]):
+        for j, v in enumerate(r):
+            if k(v) != "MIN TGT/WK":
+                continue
+            judul = [k(x) for x in r]
+            c_zona = next((c for c in range(j, len(judul)) if judul[c] in ("ZONA", "KELAS")), None)
+            c_rate = [c for c in range(j, len(judul)) if judul[c].startswith("CASHBACK")]
+            c_bonus = next((c for c in range(j, len(judul)) if judul[c].startswith("BONUS PRODUK")), None)
+            tabel, bonus = [], {}
+            for rr in rows[i + 1:i + 15]:
+                m, z = num(rr[j]), k(rr[c_zona]) if c_zona is not None else ""
+                if m is None or not z:
+                    continue
+                r1 = num(rr[c_rate[0]]) or 0
+                r2 = num(rr[c_rate[1]]) if len(c_rate) > 1 else None
+                tabel.append((m, z, r1, r2))
+                if c_bonus is not None and num(rr[c_bonus]) is not None:
+                    bonus[z] = num(rr[c_bonus])
+            return sorted(tabel, reverse=True), bonus
+    return None, {}
+
+
 def strata_tersimpan():
     """Strata tiap produk dari data.js, dalam bentuk tuple per minggu milik build_ikat."""
     lama = ROOT / "data.js"
@@ -200,7 +230,8 @@ def riwayat(rows, hdr, atas, bawah, raw, bulan_ini):
     return blok
 
 
-def baca_sheet(ws, label, satuan, bulan, tahun, minggu, peta_sales, koordinat, strata):
+def baca_sheet(ws, label, satuan, bulan, tahun, minggu, peta_sales, koordinat, strata,
+               syarat_ach=None):
     rows = list(ws.iter_rows(values_only=True))
     hdr = baris_judul(rows)
     atas, bawah = judul_kolom(rows, hdr)
@@ -223,10 +254,14 @@ def baca_sheet(ws, label, satuan, bulan, tahun, minggu, peta_sales, koordinat, s
         or di_blok(lambda t: t.startswith("CASHBACK") and bulan_dari(t) == (bulan, tahun)
                    and "ML" not in t)
     c_rate = di_blok(lambda t: t == "CASHBACK (RP)/CRT")
-    c_ket = di_blok(lambda t: t == "KETERANGAN")
     c_program = kolom_program(rows, hdr, atas)
+    # Sheet TPH tidak punya keterangan zona; KETERANGAN satu-satunya di sana
+    # adalah status program, jadi jangan diambil dua kali.
+    c_ket = next((j for j in range(c_tgt, akhir)
+                  if atas[j] == "KETERANGAN" and j != c_program), None)
     c_zona_act = di_blok(lambda t: t.startswith("ZONA FINAL"))
     c_mix = di_blok(lambda t: t.startswith("TOTAL LM"))
+    c_avg = di_blok(lambda t: t.startswith("AVG/WK"))
 
     omset = [b for b in blok_omset(atas, bawah) if (b[0], b[1]) == (bulan, tahun)]
     tabel = strata.get(label, {})
@@ -263,7 +298,8 @@ def baca_sheet(ws, label, satuan, bulan, tahun, minggu, peta_sales, koordinat, s
         rate_file = num(raw[c_rate]) if c_rate is not None else None
         zona_final = k(raw[c_zona_tgt]) if c_zona_tgt is not None else ""
         rate_m, zona_m, cb_m, aturan = ikat.cashback_model(
-            label, tabel, tipe, total, tgt, share, zona_final, minggu=len(minggu))
+            label, tabel, tipe, total, tgt, share, zona_final, minggu=len(minggu),
+            syarat_ach=syarat_ach)
 
         # Angka kantor dipakai bila sama dengan model; bila berbeda, model
         # dipakai dan barisnya ditandai (lihat README: cashback dihitung ulang).
@@ -278,8 +314,16 @@ def baca_sheet(ws, label, satuan, bulan, tahun, minggu, peta_sales, koordinat, s
             koreksi = {"jenis": "cashback", "cbFile": round(cb_file or 0), "cbModel": cb_m}
             if aturan:
                 koreksi["aturan"] = aturan
+            # Sebab yang bisa dikenali: rumus rata-rata mingguan di file membagi
+            # dengan jumlah minggu yang salah (LM 1500+330 Desember membagi 4).
+            avg = num(raw[c_avg]) if c_avg is not None else None
+            if avg and total and abs(avg * len(minggu) - total) > 0.5:
+                bagi = round(total / avg, 2)
+                koreksi["sebab"] = (f"rata-rata mingguan di file dibagi {bagi:g} minggu, "
+                                    f"padahal bulan ini {len(minggu)} minggu")
             cek.append(f"{kode} {k(raw[c_nama])} — cashback di file Rp {cb_file or 0:,.0f}, "
-                       f"hitungan Rp {cb_m:,.0f} (realisasi {total:,.0f})")
+                       f"hitungan Rp {cb_m:,.0f} (realisasi {total:,.0f})"
+                       + (f"; {koreksi['sebab']}" if "sebab" in koreksi else ""))
         if c_zona_act is not None and k(raw[c_zona_act]) not in ("", "0", "-") and koreksi is None:
             zona_now = k(raw[c_zona_act])
 
@@ -337,7 +381,7 @@ def baca_sheet(ws, label, satuan, bulan, tahun, minggu, peta_sales, koordinat, s
                 "sisa": max(cb_tgt - round(cb_now or 0), 0),
                 "kurangUnit": round(max(tgt - total, 0), 2),
                 "status": status,
-                "syaratAch": label == "Nipis Madu",
+                "syaratAch": (label == "Nipis Madu") if syarat_ach is None else syarat_ach,
             },
         }
         titik = koordinat.get(kode)
@@ -345,6 +389,31 @@ def baca_sheet(ws, label, satuan, bulan, tahun, minggu, peta_sales, koordinat, s
             baris["lat"], baris["lng"] = titik
         hasil.append(baris)
     return hasil, lewat, cek
+
+
+class _SemuaDikenal(dict):
+    """Peta salesman palsu: semua outlet dianggap dikenal (untuk pemeriksaan)."""
+    def get(self, kode, bawaan=None):
+        return {"sales": "", "rayon": ""}
+
+
+def syarat_ach_berlaku(ws, label, satuan, bulan, tahun, minggu, strata):
+    """Apakah cashback Nipis Madu bulan ini hanya dibayar kalau target tercapai?
+
+    Aturannya berganti antar program (Sep–Nov: ya; Desember: tidak), jadi dibaca
+    dari angka kantor sendiri: kalau ada outlet di bawah target yang dibayar dan
+    cocok dengan model tanpa syarat, syarat itu tidak berlaku.
+    """
+    if label != "Nipis Madu":
+        return None
+    rows, _, _ = baca_sheet(ws, label, satuan, bulan, tahun, minggu, _SemuaDikenal(), {},
+                            strata, syarat_ach=False)
+    dibayar = [r for r in rows if r["total"] < r["tgt"] and r["cb"]["now"] > 0 and not r["koreksi"]]
+    if dibayar:
+        print(f"  {ws.title}: syarat target 100% tidak berlaku bulan ini "
+              f"({len(dibayar)} outlet di bawah target tetap dibayar kantor)")
+        return False
+    return True
 
 
 def strata_web(tabel, n):
@@ -369,6 +438,28 @@ def main():
     peta_sales = ikat.salesman_tersimpan()
     strata = strata_tersimpan()
 
+    # Tabel strata yang dibawa sheet menang atas yang tersimpan; perbedaannya
+    # dilaporkan supaya perubahan program tidak lewat diam-diam.
+    dari_sheet, bonus_tph = {}, {}
+    for ws in wb.worksheets:
+        if ws.sheet_state != "visible" or "GALON" in ws.title.upper():
+            continue
+        cocok = next((p for p in PRODUK if p[0] in ws.title.upper()), None)
+        if cocok is None:
+            continue
+        tabel, bonus = strata_sheet(ws)
+        if not tabel:
+            continue
+        tipe = ("SO" if ws.title.upper().startswith("SO") else "GROMIN") if cocok[1] == "TPH" else ""
+        dari_sheet.setdefault(cocok[1], {})[tipe] = tabel
+        if cocok[1] == "TPH" and bonus:
+            bonus_tph[tipe] = bonus
+    for label, tabel in dari_sheet.items():
+        lama = strata.get(label, {})
+        sama = all(lama.get(t) == v for t, v in tabel.items())
+        print(f"  strata {label}: dari sheet, {'sama dengan' if sama else 'BERBEDA dari'} yang tersimpan")
+        strata[label] = {**lama, **tabel}
+
     per_label = {}
     sheet_galon = []
     for ws in wb.worksheets:
@@ -383,8 +474,9 @@ def main():
         if cocok is None:
             continue
         _, label, satuan = cocok
+        syarat = syarat_ach_berlaku(ws, label, satuan, bulan, tahun, minggu, strata)
         rows, lewat, cek = baca_sheet(ws, label, satuan, bulan, tahun, minggu,
-                                      peta_sales, koordinat, strata)
+                                      peta_sales, koordinat, strata, syarat_ach=syarat)
         e = per_label.setdefault(label, {"rows": [], "lewat": {}, "cek": [], "satuan": satuan,
                                          "sheet": []})
         e["rows"] += rows
@@ -440,9 +532,16 @@ def main():
     }
     sim = ikat.simulasi_tersimpan()
     if sim:
-        sim["nweek"] = len(minggu)
+        # "nweek" = basis minggu tabel di sheet simulasi (4), bukan bulan ini.
+        berubah = []
+        for tipe, bonus in bonus_tph.items():
+            for b in (sim.get("tph") or {}).get("ikat", {}).get(tipe, []):
+                if b["zona"] in bonus and b["bonus"] != bonus[b["zona"]]:
+                    berubah.append(f"{tipe} {b['zona']} {b['bonus']:g}->{bonus[b['zona']]:g}")
+                    b["bonus"] = bonus[b["zona"]]
         data["simulasi"] = sim
-        print("  simulasi harga: dipakai yang tersimpan")
+        print("  simulasi harga: dipakai yang tersimpan"
+              + (f"; bonus produk TPH diperbarui ({', '.join(berubah)})" if berubah else ""))
 
     out = ROOT / "data.js"
     out.write_text(

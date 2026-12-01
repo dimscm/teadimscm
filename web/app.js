@@ -446,7 +446,10 @@
   /* Angka di file yang tidak dipakai apa adanya, dan alasannya. */
   function catatanKoreksi(k) {
     if (!k) return "";
-    var teks = k.jenis === "cashback"
+    var teks = k.jenis === "cashback" && k.sebab
+      ? "Cashback di file <b>" + rp(k.cbFile) + "</b> tidak dipakai: " + esc(k.sebab) +
+        ". Dihitung ulang dari strata: <b>" + rp(k.cbModel) + "</b>."
+      : k.jenis === "cashback"
       ? "Cashback di file <b>" + rp(k.cbFile) + "</b> belum ikut realisasi terbaru (zona dan" +
         " tarifnya masih angka minggu lalu). Dihitung ulang dari strata: <b>" + rp(k.cbModel) + "</b>."
       : "Realisasi dikoreksi: kolom ACT di file <b>" + fmt(k.act) + "</b>, tapi jumlah mingguannya <b>" +
@@ -544,7 +547,16 @@
      Produk yang tidak punya sheet simulasi (Nipis Madu) tetap dapat simulasi
      sederhana: strata cashback, dengan harga diisi sendiri. */
   var SIM = DATA.simulasi || null;
-  var NWEEK = (SIM && SIM.nweek) || WEEKS.length || 4;
+  // Jumlah minggu bulan berjalan; strata produk di data.js ditulis untuk ini.
+  var NWEEK = WEEKS.length || 4;
+  // Ambang ikat TPH di sheet simulasi ditulis untuk bulan 4 minggu (SIM.nweek);
+  // diubah sekali ke basis bulan berjalan supaya semua tabel diskalakan sama.
+  if (SIM && SIM.tph && SIM.tph.ikat) {
+    var dasarSim = SIM.nweek || 4;
+    Object.keys(SIM.tph.ikat).forEach(function (t) {
+      SIM.tph.ikat[t].forEach(function (b) { b.min = b.min / dasarSim * NWEEK; });
+    });
+  }
   var HARGA_KEY = "mt.harga.v1";
   var hargaSimpan = bacaHarga();
 

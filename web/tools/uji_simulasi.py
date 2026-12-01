@@ -13,29 +13,32 @@ from playwright.sync_api import sync_playwright
 
 
 # (nama, produk, isian, harapan {label rincian: nilai})
+# Contoh dari sheet simulasi Oktober (4 minggu). Bonus produk TPH memakai
+# program Desember (AP 9356: SO A+ 75 crt, GROMIN E 10 crt); rumusnya tetap
+# rumus sheet: nilai bonus = crt x nett 350 setelah DOF, dibagi total mix.
 CONTOH = [
     ("TPH S3 (SO)", "TPH",
-     {"s-channel": "SO", "s-pl": "baru", "s-q1": 20000, "s-q2": 20000,
+     {"s-minggu": "4", "s-channel": "SO", "s-pl": "baru", "s-q1": 20000, "s-q2": 20000,
       "s-capai": "ya", "s-w03": "ya", "s-syarat": "ya"},
      {"Total mix (350 + 500)": "40.000 crt", "DOF per crt": "Rp 900 — potongan di faktur",
       "Harga faktur 350 / 500": "Rp 60.600 / Rp 56.600", "Zona ikat target": "A+",
       "Cashback per crt": "Rp 2.000 — cair bulan depan", "Total cashback": "Rp 80.000.000 — cair bulan depan",
-      "Bonus TPH 350": "65 crt · Rp 3.939.000", "Bonus per crt": "Rp 98"},
-     {"Nett 350 akhir": "Rp 58.502", "Nett 500 akhir": "Rp 54.502",
-      "Total benefit": "Rp 119.939.000"}),
+      "Bonus TPH 350": "75 crt · Rp 4.545.000", "Bonus per crt": "Rp 114"},
+     {"Nett 350 akhir": "Rp 58.486", "Nett 500 akhir": "Rp 54.486",
+      "Total benefit": "Rp 120.545.000"}),
 
     ("TPH GROMIN", "TPH",
-     {"s-channel": "GROMIN", "s-pl": "baru", "s-q1": 600, "s-q2": 400,
+     {"s-minggu": "4", "s-channel": "GROMIN", "s-pl": "baru", "s-q1": 600, "s-q2": 400,
       "s-capai": "ya", "s-w03": "ya", "s-syarat": "tidak"},
      {"Total mix (350 + 500)": "1.000 crt", "DOF per crt": "Rp 700 — potongan di faktur",
       "Harga faktur 350 / 500": "Rp 61.300 / Rp 57.300", "Zona ikat target": "E",
       "Cashback per crt": "Rp 1.000 — cair bulan depan", "Total cashback": "Rp 1.000.000 — cair bulan depan",
-      "Bonus TPH 350": "8 crt · Rp 490.400", "Bonus per crt": "Rp 490"},
-     {"Nett 350 akhir": "Rp 59.810", "Nett 500 akhir": "Rp 55.810",
-      "Total benefit": "Rp 2.190.400"}),
+      "Bonus TPH 350": "10 crt · Rp 613.000", "Bonus per crt": "Rp 613"},
+     {"Nett 350 akhir": "Rp 59.687", "Nett 500 akhir": "Rp 55.687",
+      "Total benefit": "Rp 2.313.000"}),
 
     ("TPH SO 2 (W03 tidak)", "TPH",
-     {"s-channel": "SO", "s-pl": "baru", "s-q1": 8000, "s-q2": 4000,
+     {"s-minggu": "4", "s-channel": "SO", "s-pl": "baru", "s-q1": 8000, "s-q2": 4000,
       "s-capai": "ya", "s-w03": "tidak", "s-syarat": "tidak"},
      {"Total mix (350 + 500)": "12.000 crt", "DOF per crt": "Rp 700 — potongan di faktur",
       "Harga faktur 350 / 500": "Rp 60.800 / Rp 56.800", "Zona ikat target": "C",
@@ -45,7 +48,7 @@ CONTOH = [
       "Total benefit": "Rp 21.600.000"}),
 
     ("LM600 EKA JAYA (GROMIN)", "LM 600",
-     {"s-channel": "GROMIN", "s-pl": "baru", "s-q1": 3860, "s-qlain": 500, "s-tw": "≥100%"},
+     {"s-minggu": "4", "s-channel": "GROMIN", "s-pl": "baru", "s-q1": 3860, "s-qlain": 500, "s-tw": "≥100%"},
      {"Total mix DOF": "4.360 crt", "Harga faktur (nett DOF)": "Rp 43.600",
       "Rata-rata per minggu": "965 crt (4 minggu)", "Zona ikat target": "C",
       "Cashback per crt": "Rp 800 — cair bulan depan", "Bonus triwulan per crt": "Rp 400 — cair setelah triwulan tutup",
@@ -54,7 +57,7 @@ CONTOH = [
       "Bonus triwulan": "Rp 1.544.000"}),
 
     ("LM600 S3 (SO, 90-99%)", "LM 600",
-     {"s-channel": "SO", "s-pl": "baru", "s-q1": 12292, "s-qlain": 1000, "s-tw": "90-99%"},
+     {"s-minggu": "4", "s-channel": "SO", "s-pl": "baru", "s-q1": 12292, "s-qlain": 1000, "s-tw": "90-99%"},
      {"Total mix DOF": "13.292 crt", "Harga faktur (nett DOF)": "Rp 42.300",
       "Rata-rata per minggu": "3.073 crt (4 minggu)", "Zona ikat target": "A",
       "Cashback per crt": "Rp 1.100 — cair bulan depan", "Bonus triwulan per crt": "Rp 500 — cair setelah triwulan tutup",
@@ -63,7 +66,7 @@ CONTOH = [
       "Bonus triwulan": "Rp 6.146.000"}),
 
     ("LMMIX GROSERINDO (SO, ≥100%)", "LM 1500+330",
-     {"s-channel": "SO", "s-pl": "baru", "s-q1": 6000, "s-q2": 1500,
+     {"s-minggu": "4", "s-channel": "SO", "s-pl": "baru", "s-q1": 6000, "s-q2": 1500,
       "s-qlain": 500, "s-tw": "≥100%"},
      {"Total mix DOF": "8.000 crt", "Harga faktur 1500 / 330 (nett DOF)": "Rp 47.600 / Rp 35.100",
       "Rata-rata per minggu": "1.875 crt (4 minggu)", "Zona ikat target": "A",
@@ -74,7 +77,7 @@ CONTOH = [
       "Total cashback": "Rp 7.350.000"}),
 
     ("LMMIX GROMIN (BELUM)", "LM 1500+330",
-     {"s-channel": "GROMIN", "s-pl": "baru", "s-q1": 1200, "s-q2": 400,
+     {"s-minggu": "4", "s-channel": "GROMIN", "s-pl": "baru", "s-q1": 1200, "s-q2": 400,
       "s-qlain": 200, "s-tw": "BELUM"},
      {"Total mix DOF": "1.800 crt", "Harga faktur 1500 / 330 (nett DOF)": "Rp 50.100 / Rp 36.100",
       "Rata-rata per minggu": "400 crt (4 minggu)", "Zona ikat target": "D",

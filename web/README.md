@@ -4,12 +4,22 @@ Tampilan web untuk workbook target bulanan. Tiap **sheet di Excel = satu
 produk**, dan tiap baris = satu outlet dengan target bulan berjalan, realisasi
 mingguan, kekurangan, serta achievement-nya.
 
-Periode yang sedang tampil: **November 2026 (W44–W47)**, realisasi sampai
-W47 berjalan — 5 produk / 161 outlet, dari `TARGET_DIMAS_nov.xlsx` (form
-monitoring yang dipangkas ke outlet tim, plus kolom KETERANGAN). Di file ini
-kolom cashback sheet TPH, Nipis Madu, dan LM masih tidak bergerak sejak file
-W44, jadi 55 baris dihitung ulang dari strata (lihat "Cashback dihitung
-ulang").
+Periode yang sedang tampil: **Desember 2026 (W48–W52, 5 minggu)**, realisasi
+W48 berjalan — 5 produk / 161 outlet, dari `TARGET_DIMAS_DES.xlsx`.
+
+> **Program Desember.** Tiap sheet Desember membawa tabel strata sendiri
+> (TPH AP 9356, Nipis Madu AP 9057); pembaca memakainya dan melaporkan bila
+> berbeda dari yang tersimpan — tarifnya sama, yang berubah bonus produk TPH
+> (SO D/C/B/A/A+ 20/40/45/50/75 crt, GROMIN G/F/E 1/5/10), dan itu ikut
+> diperbarui di simulasi harga. Dua aturan berubah dan keduanya dibaca dari
+> angka kantor: **Nipis Madu tidak lagi mensyaratkan target 100%** (dideteksi
+> otomatis: outlet di bawah target tetap dibayar), dan **LM 1500+330 kini
+> gugur di turun 2 zona**, sama seperti LM 600.
+>
+> **Rumus LM 1500+330 di file membagi 4.** Rata-rata mingguan Desember di
+> sheet LM 1500+330 dibagi 4, padahal bulan ini 5 minggu (sheet LM 600 dan
+> tabel strata sheet itu sendiri memakai 5). Web membagi 5; baris yang
+> zonanya jadi berbeda ditandai dengan sebabnya.
 
 > **Status program di kolom KETERANGAN paling kanan.** Form monitoring yang
 > disiapkan sendiri menambah kolom KETERANGAN berisi FIX IKAT TARGET
