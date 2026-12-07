@@ -241,6 +241,9 @@ def baca_sheet(ws, label, satuan, bulan, tahun, minggu, peta_sales, koordinat, s
     c_kode, c_nama = cari("KODE OUTLET"), cari("NAMA OUTLET")
     c_alamat, c_tipe = cari("ALAMAT"), cari("TYPE OUTLET")
     c_sub = cari("SUBDIST", "NAMA SUBDIST", "AREA")
+    # Sejak W48 form kantor memuat SALESMAN dan RAYON sendiri; itu yang dipakai.
+    # Outlet yang kolom salesman-nya kosong adalah outlet tim lain, jadi dilewati.
+    c_sales, c_rayon = cari("SALESMAN"), cari("RAYON")
 
     # Blok bulan ini: mulai di kolom target bulan itu sampai blok berikutnya.
     pola_tgt = re.compile(r"^(TGT|TARGET)\b")
@@ -273,7 +276,16 @@ def baca_sheet(ws, label, satuan, bulan, tahun, minggu, peta_sales, koordinat, s
             continue
         kode = int(kode)
         subdist = k(raw[c_sub]) if c_sub is not None else ""
-        dikenal = peta_sales.get(kode)
+        if c_sales is not None:
+            nama_sales = k(raw[c_sales])
+            dikenal = {"sales": nama_sales, "rayon": k(raw[c_rayon]) if c_rayon is not None else ""} \
+                if nama_sales else None
+            if dikenal and not dikenal["rayon"]:
+                dikenal["rayon"] = (peta_sales.get(kode) or {}).get("rayon", "")
+            if isinstance(peta_sales, _SemuaDikenal):
+                dikenal = dikenal or {"sales": "", "rayon": ""}
+        else:
+            dikenal = peta_sales.get(kode)
         if not dikenal:
             lewat[subdist] = lewat.get(subdist, 0) + 1
             continue
@@ -306,7 +318,9 @@ def baca_sheet(ws, label, satuan, bulan, tahun, minggu, peta_sales, koordinat, s
         koreksi = None
         cb_now, rate_now, zona_now = cb_m, rate_m, zona_m
         # Sel kosong di file berarti 0 (outlet POTENSI tanpa omset dibiarkan kosong).
-        if abs((cb_file or 0) - cb_m) <= max(2, cb_m * 0.002):
+        if c_val is None:
+            pass  # kantor tidak mencantumkan cashback di sheet ini; dihitung dari strata
+        elif abs((cb_file or 0) - cb_m) <= max(2, cb_m * 0.002):
             cb_now = cb_file or 0
             if rate_file:
                 rate_now = rate_file
@@ -397,6 +411,27 @@ class _SemuaDikenal(dict):
         return {"sales": "", "rayon": ""}
 
 
+def ada_kolom_cashback(ws, bulan, tahun):
+    rows = list(ws.iter_rows(values_only=True))
+    hdr = baris_judul(rows)
+    atas = [k(v) for v in rows[hdr]]
+    return any("CASHBACK" in t and ("VALUE" in t or t.startswith("TOTAL CASHBACK")
+                                    or bulan_dari(t) == (bulan, tahun)) for t in atas)
+
+
+def syarat_tersimpan(label, bulan, tahun):
+    """Syarat ACH yang sudah terdeteksi untuk bulan yang sama di data.js sekarang."""
+    lama = ROOT / "data.js"
+    teks = lama.read_text(encoding="utf-8")
+    data = json.loads(teks[teks.index("=") + 1:teks.rstrip().rstrip(";").rfind("}") + 1])
+    if data.get("periode") != f"{NAMA_BULAN[BULAN.index(bulan)]} {tahun}":
+        return None
+    p = next((p for p in data["products"] if p["label"] == label), None)
+    if not p or not p["rows"]:
+        return None
+    return p["rows"][0]["cb"].get("syaratAch")
+
+
 def syarat_ach_berlaku(ws, label, satuan, bulan, tahun, minggu, strata):
     """Apakah cashback Nipis Madu bulan ini hanya dibayar kalau target tercapai?
 
@@ -408,6 +443,13 @@ def syarat_ach_berlaku(ws, label, satuan, bulan, tahun, minggu, strata):
         return None
     rows, _, _ = baca_sheet(ws, label, satuan, bulan, tahun, minggu, _SemuaDikenal(), {},
                             strata, syarat_ach=False)
+    if not ada_kolom_cashback(ws, bulan, tahun):
+        tersimpan = syarat_tersimpan(label, bulan, tahun)
+        if tersimpan is not None:
+            print(f"  {ws.title}: tanpa kolom cashback; syarat target 100% "
+                  f"{'berlaku' if tersimpan else 'tidak berlaku'} (dari data {NAMA_BULAN[BULAN.index(bulan)]} sebelumnya)")
+            return tersimpan
+        return None
     dibayar = [r for r in rows if r["total"] < r["tgt"] and r["cb"]["now"] > 0 and not r["koreksi"]]
     if dibayar:
         print(f"  {ws.title}: syarat target 100% tidak berlaku bulan ini "

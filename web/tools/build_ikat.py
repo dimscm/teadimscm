@@ -234,15 +234,19 @@ def tarif_di(strata, tipe_outlet, per_minggu, share_utama=1.0):
     return 0, ""
 
 
-# Berapa zona boleh turun dari zona SPK sebelum cashback gugur (program Q4):
-# turun 1 dibayar, turun 2 atau lebih gugur — untuk SEMUA produk. Rumus
-# kantor di sheet Desember menuliskannya terang-terangan di keempat produk:
-#   CASHBACK = IF(AND(zona_final > 0, zona_final >= zona_target - 1), tarif, 0)
-# dan data November cocok dengannya (LM 600 TIRTA JAYA, AGEN JJ turun 2 gugur).
-# Satu-satunya pengecualian yang pernah terlihat: sheet LM 1500+330 November
-# masih membayar turun 2. Program Q3 lebih longgar, lihat tools/cashback.py.
-MAKS_TURUN_ZONA = {}
+# Aturan gugur turun zona program Q4, dari rumus resmi file monitoring kantor
+# (MONITORING_IKAT_TARGET_Q4 W48):
+#   LM 600       : bayar kalau ACH >= 80%  ATAU turun zona <= 1
+#   LM 1500+330  : bayar kalau ACH >= 80%  ATAU turun zona <= 2
+#   Nipis Madu   : bayar kalau ACH >= 80%  ATAU turun zona <= 2
+#   TPH          : bayar kalau ACH >= 100% ATAU turun zona <= 1 (sheet TPH NOV)
+# (ACH = total / target SPK). Rumus sederhana di file TARGET_DIMAS_DES
+# — IF(zona_final >= zona_target - 1) — bukan rumus resmi; ia tidak punya
+# pengecualian ACH dan memakai batas 1 untuk semua produk.
+MAKS_TURUN_ZONA = {"LM 1500+330": 2, "Nipis Madu": 2}
 MAKS_TURUN_BAWAAN = 1
+ACH_BEBAS_TURUN = {"TPH": 1.0}
+ACH_BEBAS_BAWAAN = 0.8
 
 
 def peringkat_zona(strata, tipe_outlet, zona):
@@ -272,8 +276,12 @@ def cashback_model(label, strata, tipe_outlet, total, tgt, share, zona_final, mi
     if zona_final:
         atas = peringkat_zona(strata, tipe_outlet, zona_final)
         kini = peringkat_zona(strata, tipe_outlet, zona)
-        if atas and kini and atas - kini > MAKS_TURUN_ZONA.get(label, MAKS_TURUN_BAWAAN):
-            return 0, "", 0, f"turun {atas - kini} zona dari zona final {zona_final}, gugur"
+        batas = MAKS_TURUN_ZONA.get(label, MAKS_TURUN_BAWAAN)
+        ach_bebas = ACH_BEBAS_TURUN.get(label, ACH_BEBAS_BAWAAN)
+        bebas = tgt and total / tgt >= ach_bebas
+        if atas and kini and atas - kini > batas and not bebas:
+            return 0, "", 0, (f"turun {atas - kini} zona dari zona SPK {zona_final} "
+                              f"dan ACH < {ach_bebas:.0%}, gugur")
     return rate, zona, round(total * rate), ""
 
 

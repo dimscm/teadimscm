@@ -29,6 +29,8 @@ JUDUL = {
     "rate": ("POT. DISCOUNT/GALON",),
     "cashback": ("TOTAL POT. DISCOUNT",),
     "ket": ("KETERANGAN",),
+    "sales": ("SALESMAN",),
+    "rayon": ("RAYON",),
 }
 
 # Tipe outlet yang memakai tabel GROMIN (judul sheet: "GROMIN, GROSIR, LMD").
@@ -119,7 +121,14 @@ def baca(sheets, labels_minggu, peta_sales, koordinat):
             kode = int(kode)
             tipe = kunci(raw[kol["tipe"]]) or tipe_tabel
             subdist = rapikan(raw[kol["subdist"]])
-            dikenal = peta_sales.get(kode)
+            # Kolom SALESMAN di sheet (sejak W48) menang atas peta riwayat.
+            if kol["sales"] is not None:
+                nama_sales = kunci(raw[kol["sales"]])
+                dikenal = {"sales": nama_sales,
+                           "rayon": kunci(raw[kol["rayon"]]) if kol["rayon"] is not None
+                           else (peta_sales.get(kode) or {}).get("rayon", "")} if nama_sales else None
+            else:
+                dikenal = peta_sales.get(kode)
             if not dikenal:
                 lewat[subdist] = lewat.get(subdist, 0) + 1
                 continue
