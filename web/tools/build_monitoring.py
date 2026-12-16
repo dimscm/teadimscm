@@ -230,6 +230,68 @@ def riwayat(rows, hdr, atas, bawah, raw, bulan_ini):
     return blok
 
 
+def salesman_di_file(wb):
+    """Kode outlet -> salesman (dan rayon bila ada) dari setiap sheet yang
+    memuat kolom KODE OUTLET dan SALESMAN — form resmi W48 di sheet IKAT, form
+    DIMAS di sheet S7K/KOPIKAP/ASPEN. Dipakai untuk sheet tanpa kolom salesman.
+
+    "resmi" = sheet yang juga punya kolom RAYON (form IKAT kantor). Sheet tanpa
+    RAYON (S7K, KOPIKAP, ASPEN) memakai master outlet yang lebih lama — 13
+    outlet di sana masih tertulis salesman lama atau "TOB05 NON AKTIF" — jadi
+    hanya boleh mengisi outlet yang belum dikenal."""
+    hasil = {}
+    for ws in wb.worksheets:
+        rows = list(ws.iter_rows(max_row=min(ws.max_row, 400), values_only=True))
+        hdr = next((i for i, r in enumerate(rows[:15])
+                    if {"KODE OUTLET", "SALESMAN"} <= {k(v).upper() for v in r}), None)
+        if hdr is None:
+            continue
+        judul = [k(v).upper() for v in rows[hdr]]
+        c_kode, c_sales = judul.index("KODE OUTLET"), judul.index("SALESMAN")
+        c_rayon = judul.index("RAYON") if "RAYON" in judul else None
+        for raw in rows[hdr + 1:]:
+            kode = num(raw[c_kode]) if len(raw) > c_kode else None
+            sales = k(raw[c_sales]) if len(raw) > c_sales else ""
+            if kode is None or not sales:
+                continue
+            resmi = c_rayon is not None
+            e = hasil.get(int(kode))
+            if e and e["resmi"] and not resmi:
+                continue
+            e = hasil[int(kode)] = {"sales": sales, "rayon": (e or {}).get("rayon", ""),
+                                    "resmi": resmi}
+            if c_rayon is not None and k(raw[c_rayon]):
+                e["rayon"] = k(raw[c_rayon])
+    return hasil
+
+
+def gabung_salesman(peta, baru):
+    """Penugasan di file terbaru menang atas riwayat; rayon lama dipertahankan
+    bila file tidak menyebutnya. Simpan ke salesman_outlet.json."""
+    berubah = []
+    for kode, e in baru.items():
+        lama = peta.get(kode)
+        if lama and not e["resmi"]:
+            continue
+        rayon = e["rayon"] or (lama or {}).get("rayon", "")
+        if not lama or lama.get("sales") != e["sales"] or lama.get("rayon") != rayon:
+            berubah.append((kode, (lama or {}).get("sales", "-"), e["sales"]))
+        peta[kode] = {"sales": e["sales"], "rayon": rayon}
+    kini = {}
+    for e in baru.values():
+        m = ikat.KODE_SALES.search(e["sales"]) if e["resmi"] else None
+        if m:
+            kini[m.group(1)] = e["sales"]
+    for e in peta.values():
+        m = ikat.KODE_SALES.search(e["sales"])
+        if m and m.group(1) in kini:
+            e["sales"] = kini[m.group(1)]
+    ikat.SALES_OUTLET.write_text(
+        json.dumps({str(kd): v for kd, v in sorted(peta.items())}, ensure_ascii=False, indent=1),
+        encoding="utf-8")
+    return berubah
+
+
 def baca_sheet(ws, label, satuan, bulan, tahun, minggu, peta_sales, koordinat, strata,
                syarat_ach=None):
     rows = list(ws.iter_rows(values_only=True))
@@ -478,6 +540,9 @@ def main():
 
     koordinat = ikat.koordinat_tersimpan()
     peta_sales = ikat.salesman_tersimpan()
+    berubah = gabung_salesman(peta_sales, salesman_di_file(wb))
+    if berubah:
+        print(f"  salesman_outlet.json: {len(berubah)} outlet baru/berubah dari kolom SALESMAN")
     strata = strata_tersimpan()
 
     # Tabel strata yang dibawa sheet menang atas yang tersimpan; perbedaannya

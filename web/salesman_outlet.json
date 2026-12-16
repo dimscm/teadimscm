@@ -39,13 +39,29 @@
   "sales": "M3-T-TOB01 AHMAD SETYAWAN",
   "rayon": "R01"
  },
+ "2019882": {
+  "sales": "M3-T-TOB01 AHMAD SETYAWAN",
+  "rayon": ""
+ },
+ "2019890": {
+  "sales": "M3-T-TOB01 AHMAD SETYAWAN",
+  "rayon": ""
+ },
  "2019893": {
   "sales": "M3-T-TOB01 AHMAD SETYAWAN",
   "rayon": "R01"
  },
+ "2019907": {
+  "sales": "M3-T-TA03 CHAERULLOH S",
+  "rayon": ""
+ },
  "2019908": {
   "sales": "M3-T-TOB01 AHMAD SETYAWAN",
-  "rayon": "R03"
+  "rayon": "R05"
+ },
+ "2019918": {
+  "sales": "M3-T-TOB01 AHMAD SETYAWAN",
+  "rayon": ""
  },
  "2019931": {
   "sales": "M3-T-TOB01 AHMAD SETYAWAN",
@@ -187,6 +203,22 @@
   "sales": "M3-TOB06 SUPRIONO",
   "rayon": ""
  },
+ "2020096": {
+  "sales": "M3-TOB05 NON AKTIF",
+  "rayon": ""
+ },
+ "2020106": {
+  "sales": "M3-TOB05 NON AKTIF",
+  "rayon": ""
+ },
+ "2020173": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2020183": {
+  "sales": "M3-T-TOB01 AHMAD SETYAWAN",
+  "rayon": ""
+ },
  "2020185": {
   "sales": "M3-T-TOB01 AHMAD SETYAWAN",
   "rayon": ""
@@ -195,12 +227,28 @@
   "sales": "M3-T-TOB01 AHMAD SETYAWAN",
   "rayon": ""
  },
+ "2020277": {
+  "sales": "M3-T-TA03 CHAERULLOH S",
+  "rayon": ""
+ },
+ "2020288": {
+  "sales": "M3-T-TOB01 AHMAD SETYAWAN",
+  "rayon": ""
+ },
+ "2020300": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
  "2020302": {
   "sales": "M3-T-TOB01 AHMAD SETYAWAN",
-  "rayon": "R06"
+  "rayon": "R02"
  },
  "2020304": {
-  "sales": "M3-TA03 CHAERULLOH S",
+  "sales": "M3-T-TA03 CHAERULLOH S",
+  "rayon": ""
+ },
+ "2020307": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
   "rayon": ""
  },
  "2020311": {
@@ -247,8 +295,16 @@
   "sales": "M3-T-TOB01 AHMAD SETYAWAN",
   "rayon": "R05"
  },
+ "2024788": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": ""
+ },
  "2028642": {
   "sales": "M3-TOB04 ADE RACHMAT H",
+  "rayon": ""
+ },
+ "2028948": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
   "rayon": ""
  },
  "2029482": {
@@ -271,23 +327,39 @@
   "sales": "M3-T-TOB01 AHMAD SETYAWAN",
   "rayon": "R04"
  },
+ "2036982": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": "R03"
+ },
  "2037350": {
   "sales": "M3-T-TA11 ANDI SURYADI",
   "rayon": ""
  },
  "2037351": {
-  "sales": "M3-T-TOB09 DWI TIGANA",
-  "rayon": "R02"
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": "R03"
  },
  "2037354": {
   "sales": "M3-T-TOB09 DWI TIGANA",
   "rayon": "R02"
  },
+ "2037360": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
  "2037361": {
   "sales": "M3-T-TOB09 DWI TIGANA",
   "rayon": ""
  },
+ "2037364": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
  "2037367": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2037396": {
   "sales": "M3-T-TA11 ANDI SURYADI",
   "rayon": ""
  },
@@ -295,13 +367,33 @@
   "sales": "M3-T-TOB09 DWI TIGANA",
   "rayon": "R03"
  },
+ "2037404": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
  "2037421": {
   "sales": "M3-T-TOB09 DWI TIGANA",
   "rayon": "R03"
  },
+ "2037457": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
+ "2037458": {
+  "sales": "M3-T-TOB09 DWI TIGANA",
+  "rayon": ""
+ },
+ "2037460": {
+  "sales": "M3-T-TOB09 DWI TIGANA",
+  "rayon": ""
+ },
  "2037466": {
   "sales": "M3-T-TOB09 DWI TIGANA",
   "rayon": "R03"
+ },
+ "2037472": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
  },
  "2037475": {
   "sales": "M3-T-TOB09 DWI TIGANA",
@@ -316,35 +408,107 @@
   "rayon": "R06"
  },
  "2037494": {
-  "sales": "M3-T-TOB09 DWI TIGANA",
-  "rayon": ""
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": "R01"
  },
  "2037495": {
   "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
   "rayon": "R01"
  },
+ "2037501": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": ""
+ },
+ "2037503": {
+  "sales": "M3-T-TA09 RYAN W",
+  "rayon": ""
+ },
+ "2037513": {
+  "sales": "M3-T-TA06 AGUNG",
+  "rayon": ""
+ },
  "2037543": {
   "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
   "rayon": ""
+ },
+ "2037544": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2037545": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": ""
+ },
+ "2037556": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2037565": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": ""
+ },
+ "2037566": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": ""
+ },
+ "2037568": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": "R02"
  },
  "2037578": {
   "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
   "rayon": "R02"
  },
+ "2037602": {
+  "sales": "M3-T-TOB01 AHMAD SETYAWAN",
+  "rayon": ""
+ },
+ "2037603": {
+  "sales": "M3-T-TA09 RYAN W",
+  "rayon": ""
+ },
  "2037616": {
   "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
   "rayon": "R02"
+ },
+ "2037617": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
  },
  "2037618": {
   "sales": "M3-T-TA11 ANDI SURYADI",
   "rayon": "R01"
  },
+ "2037628": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": ""
+ },
+ "2037642": {
+  "sales": "M3-T-TOB01 AHMAD SETYAWAN",
+  "rayon": ""
+ },
  "2037644": {
   "sales": "M3-T-TOB01 AHMAD SETYAWAN",
+  "rayon": "R06"
+ },
+ "2037653": {
+  "sales": "M3-T-TOB01 AHMAD SETYAWAN",
+  "rayon": ""
+ },
+ "2037662": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2037666": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
   "rayon": ""
  },
  "2037667": {
   "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2037670": {
+  "sales": "M3-T-TOB01 AHMAD SETYAWAN",
   "rayon": ""
  },
  "2037673": {
@@ -359,23 +523,83 @@
   "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
   "rayon": ""
  },
+ "2037720": {
+  "sales": "M3-T-TA09 RYAN W",
+  "rayon": ""
+ },
+ "2037729": {
+  "sales": "M3-T-TA09 RYAN W",
+  "rayon": ""
+ },
+ "2037732": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": "R02"
+ },
  "2037737": {
   "sales": "M3-T-TA11 ANDI SURYADI",
-  "rayon": "R04"
+  "rayon": "R05"
+ },
+ "2037739": {
+  "sales": "M3-T-TOB09 DWI TIGANA",
+  "rayon": ""
+ },
+ "2037741": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2037742": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2037744": {
+  "sales": "M3-T-TOB09 DWI TIGANA",
+  "rayon": ""
+ },
+ "2037757": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
+ "2037760": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
  },
  "2037773": {
   "sales": "M3-T-TOB09 DWI TIGANA",
   "rayon": "R01"
  },
+ "2037774": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
+ "2037775": {
+  "sales": "M3-T-TOB09 DWI TIGANA",
+  "rayon": ""
+ },
  "2037778": {
+  "sales": "M3-T-TOB09 DWI TIGANA",
+  "rayon": "R05"
+ },
+ "2037782": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2037784": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
+ "2037797": {
   "sales": "M3-T-TOB09 DWI TIGANA",
   "rayon": ""
  },
  "2037805": {
   "sales": "M3-T-TOB09 DWI TIGANA",
-  "rayon": "R02"
+  "rayon": "R05"
  },
  "2037817": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2037820": {
   "sales": "M3-T-TA11 ANDI SURYADI",
   "rayon": ""
  },
@@ -383,13 +607,41 @@
   "sales": "M3-T-TOB09 DWI TIGANA",
   "rayon": "R01"
  },
+ "2037834": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
  "2037835": {
   "sales": "M3-T-TOB09 DWI TIGANA",
   "rayon": "R01"
  },
+ "2037881": {
+  "sales": "M3-T-TOB09 DWI TIGANA",
+  "rayon": ""
+ },
+ "2037882": {
+  "sales": "M3-T-TOB09 DWI TIGANA",
+  "rayon": ""
+ },
+ "2037894": {
+  "sales": "M3-T-TOB09 DWI TIGANA",
+  "rayon": ""
+ },
+ "2037913": {
+  "sales": "M3-T-TOB09 DWI TIGANA",
+  "rayon": ""
+ },
  "2038376": {
   "sales": "M3-T-TA11 ANDI SURYADI",
-  "rayon": "R03"
+  "rayon": "R02"
+ },
+ "2038392": {
+  "sales": "M3-T-TOB09 DWI TIGANA",
+  "rayon": "R04"
+ },
+ "2038405": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": ""
  },
  "2038407": {
   "sales": "M3-T-TOB09 DWI TIGANA",
@@ -399,11 +651,47 @@
   "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
   "rayon": ""
  },
+ "2038416": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
  "2038421": {
   "sales": "M3-T-TOB09 DWI TIGANA",
-  "rayon": "R05"
+  "rayon": "R04"
+ },
+ "2038424": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": ""
+ },
+ "2038425": {
+  "sales": "M3-T-TOB09 DWI TIGANA",
+  "rayon": ""
+ },
+ "2038430": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": "R06"
+ },
+ "2038432": {
+  "sales": "M3-T-TA06 AGUNG",
+  "rayon": ""
  },
  "2038459": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": ""
+ },
+ "2038460": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2038461": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2038465": {
+  "sales": "M3-T-TOB09 DWI TIGANA",
+  "rayon": ""
+ },
+ "2038466": {
   "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
   "rayon": ""
  },
@@ -415,28 +703,68 @@
   "sales": "M3-T-TA11 ANDI SURYADI",
   "rayon": "R03"
  },
+ "2038472": {
+  "sales": "M3-TA08 NON AKTIF",
+  "rayon": ""
+ },
+ "2038475": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": ""
+ },
+ "2038478": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2038481": {
+  "sales": "M3-T-TA06 AGUNG",
+  "rayon": ""
+ },
  "2038495": {
   "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
   "rayon": "R06"
  },
+ "2038500": {
+  "sales": "M3-T-TOB09 DWI TIGANA",
+  "rayon": ""
+ },
  "2038503": {
   "sales": "M3-T-TA11 ANDI SURYADI",
-  "rayon": "R03"
+  "rayon": "R02"
+ },
+ "2038511": {
+  "sales": "M3-T-TOB09 DWI TIGANA",
+  "rayon": ""
+ },
+ "2038514": {
+  "sales": "M3-T-TOB09 DWI TIGANA",
+  "rayon": ""
  },
  "2038524": {
   "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
   "rayon": "R06"
  },
+ "2038531": {
+  "sales": "M3-T-TA06 AGUNG",
+  "rayon": ""
+ },
  "2038534": {
   "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
-  "rayon": "R05"
+  "rayon": "R06"
  },
  "2038545": {
   "sales": "M3-T-TOB09 DWI TIGANA",
-  "rayon": "R05"
+  "rayon": "R04"
+ },
+ "2038557": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
  },
  "2038564": {
   "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": ""
+ },
+ "2038570": {
+  "sales": "M3-T-TA06 AGUNG",
   "rayon": ""
  },
  "2038597": {
@@ -447,17 +775,33 @@
   "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
   "rayon": ""
  },
+ "2038601": {
+  "sales": "M3-T-TA06 AGUNG",
+  "rayon": ""
+ },
+ "2038627": {
+  "sales": "M3-T-TA06 AGUNG",
+  "rayon": ""
+ },
+ "2038631": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": ""
+ },
  "2038672": {
   "sales": "M3-T-TOB01 AHMAD SETYAWAN",
   "rayon": ""
  },
+ "2038875": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
  "2038893": {
   "sales": "M3-T-TOB01 AHMAD SETYAWAN",
-  "rayon": "R06"
+  "rayon": "R02"
  },
  "2039018": {
   "sales": "M3-T-TOB09 DWI TIGANA",
-  "rayon": "R01"
+  "rayon": "R05"
  },
  "2040610": {
   "sales": "M3-T-TOB09 DWI TIGANA",
@@ -467,7 +811,23 @@
   "sales": "M3-T-TOB09 DWI TIGANA",
   "rayon": "R06"
  },
+ "2041138": {
+  "sales": "M3-T-TOB09 DWI TIGANA",
+  "rayon": ""
+ },
+ "2042151": {
+  "sales": "M3-T-TA09 RYAN W",
+  "rayon": ""
+ },
+ "2042547": {
+  "sales": "M3-T-TOB01 AHMAD SETYAWAN",
+  "rayon": ""
+ },
  "2042578": {
+  "sales": "M3-T-TOB09 DWI TIGANA",
+  "rayon": ""
+ },
+ "2042608": {
   "sales": "M3-T-TOB09 DWI TIGANA",
   "rayon": ""
  },
@@ -475,16 +835,52 @@
   "sales": "M3-T-TOB01 AHMAD SETYAWAN",
   "rayon": ""
  },
+ "2043835": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
  "2043854": {
   "sales": "M3-T-TOB09 DWI TIGANA",
   "rayon": "R01"
+ },
+ "2043985": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": ""
+ },
+ "2044047": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": ""
+ },
+ "2044079": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
+ "2045032": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
  },
  "2045049": {
   "sales": "M3-T-TOB09 DWI TIGANA",
   "rayon": "R01"
  },
+ "2045181": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": ""
+ },
  "2045238": {
   "sales": "M3-TOB04 ADE RACHMAT H",
+  "rayon": ""
+ },
+ "2045316": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": ""
+ },
+ "2045343": {
+  "sales": "M3-T-TA03 CHAERULLOH S",
+  "rayon": ""
+ },
+ "2045360": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
   "rayon": ""
  },
  "2045361": {
@@ -499,6 +895,10 @@
   "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
   "rayon": "R03"
  },
+ "2050410": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": "R02"
+ },
  "2051251": {
   "sales": "M3-T-TOB01 AHMAD SETYAWAN",
   "rayon": "R02"
@@ -509,7 +909,31 @@
  },
  "2051263": {
   "sales": "M3-T-TOB09 DWI TIGANA",
-  "rayon": "R06"
+  "rayon": "R05"
+ },
+ "2051739": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": "R05"
+ },
+ "2051777": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
+ "2051787": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
+ "2051827": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2051854": {
+  "sales": "M3-T-TA03 CHAERULLOH S",
+  "rayon": ""
+ },
+ "2051929": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": ""
  },
  "2052364": {
   "sales": "M3-TOB06 SUPRIONO",
@@ -517,6 +941,10 @@
  },
  "2052499": {
   "sales": "M3-TOB06 SUPRIONO",
+  "rayon": ""
+ },
+ "2054104": {
+  "sales": "M3-T-TOB01 AHMAD SETYAWAN",
   "rayon": ""
  },
  "2054111": {
@@ -531,9 +959,21 @@
   "sales": "M3-TOB04 ADE RACHMAT H",
   "rayon": ""
  },
+ "2054495": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2055205": {
+  "sales": "M3-T-TOB01 AHMAD SETYAWAN",
+  "rayon": ""
+ },
  "2055803": {
   "sales": "M3-T-TOB09 DWI TIGANA",
-  "rayon": "R05"
+  "rayon": "R04"
+ },
+ "2055940": {
+  "sales": "M3-T-KVTO-04 MIFAH NUR",
+  "rayon": ""
  },
  "2068350": {
   "sales": "M3-TOB04 ADE RACHMAT H",
@@ -543,6 +983,10 @@
   "sales": "M3-T-TOB09 DWI TIGANA",
   "rayon": "R03"
  },
+ "2068704": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": "R04"
+ },
  "2068705": {
   "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
   "rayon": "R04"
@@ -550,6 +994,14 @@
  "2069212": {
   "sales": "M3-TOB04 ADE RACHMAT H",
   "rayon": ""
+ },
+ "2069338": {
+  "sales": "M3-T-TOB01 AHMAD SETYAWAN",
+  "rayon": ""
+ },
+ "2070419": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": "R04"
  },
  "2070839": {
   "sales": "MT-TO BEVERAGE MIDI",
@@ -559,9 +1011,29 @@
   "sales": "M3-TOB04 ADE RACHMAT H",
   "rayon": ""
  },
+ "2071339": {
+  "sales": "M3-T-TA09 RYAN W",
+  "rayon": ""
+ },
+ "2071340": {
+  "sales": "M3-T-TA09 RYAN W",
+  "rayon": ""
+ },
+ "2071360": {
+  "sales": "M3-T-TOB09 DWI TIGANA",
+  "rayon": ""
+ },
+ "2072023": {
+  "sales": "M3-T-TOB01 AHMAD SETYAWAN",
+  "rayon": ""
+ },
  "2072707": {
   "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
   "rayon": "R02"
+ },
+ "2072720": {
+  "sales": "M3-T-TA03 CHAERULLOH S",
+  "rayon": ""
  },
  "2073186": {
   "sales": "M3-T-TOB09 DWI TIGANA",
@@ -571,13 +1043,33 @@
   "sales": "M3-T-TOB01 AHMAD SETYAWAN",
   "rayon": ""
  },
+ "2074254": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": ""
+ },
+ "2075460": {
+  "sales": "M3-TKLN03 D LIANA NUR",
+  "rayon": ""
+ },
  "2076814": {
   "sales": "M3-T-TOB01 AHMAD SETYAWAN",
   "rayon": ""
  },
+ "2077000": {
+  "sales": "M3-T-TKLN05 MOCHAMMAD",
+  "rayon": ""
+ },
+ "2077006": {
+  "sales": "M3-T-TKLN05 MOCHAMMAD",
+  "rayon": ""
+ },
+ "2077013": {
+  "sales": "M3-T-KLN03 FITRIA ULFA",
+  "rayon": ""
+ },
  "2077136": {
   "sales": "M3-T-TOB01 AHMAD SETYAWAN",
-  "rayon": ""
+  "rayon": "R05"
  },
  "2077466": {
   "sales": "M3-T-TOB01 AHMAD SETYAWAN",
@@ -585,7 +1077,7 @@
  },
  "2077565": {
   "sales": "M3-T-TOB09 DWI TIGANA",
-  "rayon": "R06"
+  "rayon": "R01"
  },
  "2077594": {
   "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
@@ -595,37 +1087,233 @@
   "sales": "M3-TA02- RIZKY",
   "rayon": ""
  },
+ "2077846": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2079697": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
+ "2081279": {
+  "sales": "M3-T-KVTO-04 MIFAH NUR",
+  "rayon": ""
+ },
+ "2082643": {
+  "sales": "M3-T-KLN03 FITRIA ULFA",
+  "rayon": ""
+ },
+ "2083020": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": "R03"
+ },
+ "2087247": {
+  "sales": "M3-T-TA03 CHAERULLOH S",
+  "rayon": ""
+ },
+ "2088215": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2091847": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2091978": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2092020": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
+ "2092031": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
+ "2092049": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2092052": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
  "2092211": {
   "sales": "M3-T-TOB01 AHMAD SETYAWAN",
   "rayon": ""
  },
  "2092217": {
-  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
-  "rayon": "R01"
+  "sales": "M3-T-TOB01 AHMAD SETYAWAN",
+  "rayon": "R02"
+ },
+ "2092266": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2092293": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2092299": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2092300": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2092301": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2092304": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2092352": {
+  "sales": "M3-T-KVTO-04 MIFAH NUR",
+  "rayon": ""
+ },
+ "2092468": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
+ "2092473": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
+ "2092484": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2092486": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2092487": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2092512": {
+  "sales": "M3-T-TA06 AGUNG",
+  "rayon": ""
+ },
+ "2092619": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2096763": {
+  "sales": "M3-T-TKLN01 D VICTOR T",
+  "rayon": ""
  },
  "2097141": {
   "sales": "M3-TOB06 SUPRIONO",
+  "rayon": ""
+ },
+ "2099633": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2099643": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2099651": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": ""
+ },
+ "2099719": {
+  "sales": "M3-T-TA06 AGUNG",
+  "rayon": ""
+ },
+ "2099722": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2099727": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
   "rayon": ""
  },
  "2099776": {
   "sales": "M3-T-TOB09 DWI TIGANA",
   "rayon": "R03"
  },
+ "2099780": {
+  "sales": "M3-T-TA06 AGUNG",
+  "rayon": ""
+ },
+ "2099824": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2099828": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2099831": {
+  "sales": "M3-T-TOB01 AHMAD SETYAWAN",
+  "rayon": ""
+ },
+ "2099909": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
  "2200071": {
   "sales": "M3-T-TOB01 AHMAD SETYAWAN",
   "rayon": "R01"
  },
+ "2200249": {
+  "sales": "M3-T-TA03 CHAERULLOH S",
+  "rayon": "R12"
+ },
  "2200272": {
   "sales": "M3-TOB04 ADE RACHMAT H",
+  "rayon": ""
+ },
+ "2200317": {
+  "sales": "M3-T-TA06 AGUNG",
+  "rayon": ""
+ },
+ "2200347": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2200374": {
+  "sales": "M3-T-TOB01 AHMAD SETYAWAN",
+  "rayon": ""
+ },
+ "2200375": {
+  "sales": "M3-T-TOB01 AHMAD SETYAWAN",
+  "rayon": ""
+ },
+ "2200382": {
+  "sales": "M3-T-TA09 RYAN W",
   "rayon": ""
  },
  "2200384": {
   "sales": "M3-T-TOB09 DWI TIGANA",
   "rayon": "R01"
  },
+ "2200409": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
  "2200438": {
   "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
   "rayon": "R03"
+ },
+ "2200456": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2200497": {
+  "sales": "M3-T-TA06 AGUNG",
+  "rayon": ""
+ },
+ "2200579": {
+  "sales": "M3-T-TOB01 AHMAD SETYAWAN",
+  "rayon": ""
  },
  "2200637": {
   "sales": "M3-T-TOB09 DWI TIGANA",
@@ -639,33 +1327,173 @@
   "sales": "M3-T-TOB01 AHMAD SETYAWAN",
   "rayon": ""
  },
+ "2207853": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": ""
+ },
+ "2207887": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2219251": {
+  "sales": "M3-T-KVTO-04 MIFAH NUR",
+  "rayon": ""
+ },
+ "2219540": {
+  "sales": "M3-T-KVTO-04 MIFAH NUR",
+  "rayon": ""
+ },
+ "2219545": {
+  "sales": "M3-T-TOB01 AHMAD SETYAWAN",
+  "rayon": ""
+ },
+ "2219549": {
+  "sales": "M3-T-TA03 CHAERULLOH S",
+  "rayon": ""
+ },
+ "2220444": {
+  "sales": "M3-T-KLN03 FITRIA ULFA",
+  "rayon": ""
+ },
+ "2221300": {
+  "sales": "M3-TKLN06 FLADIO ALFARRA",
+  "rayon": ""
+ },
  "2223256": {
   "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
   "rayon": "R03"
  },
+ "2225297": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": "R02"
+ },
+ "2225529": {
+  "sales": "M3-T-KVTO-04 MIFAH NUR",
+  "rayon": ""
+ },
  "2225539": {
   "sales": "M3-T-TA03 CHAERULLOH S",
-  "rayon": "R01"
+  "rayon": "R04"
  },
  "2227694": {
   "sales": "M3-T-TOB01 AHMAD SETYAWAN",
   "rayon": "R03"
  },
+ "2227935": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2227944": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": ""
+ },
  "2227951": {
   "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
   "rayon": "R03"
+ },
+ "2228354": {
+  "sales": "M3-T-TOB09 DWI TIGANA",
+  "rayon": "R03"
+ },
+ "2229215": {
+  "sales": "M3-T-TKLN04 ILHAM",
+  "rayon": ""
+ },
+ "2229755": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
  },
  "2230186": {
   "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
   "rayon": "R01"
  },
+ "2230379": {
+  "sales": "M3-T-KVTO-04 MIFAH NUR",
+  "rayon": ""
+ },
  "2230843": {
   "sales": "M3-TOB04 ADE RACHMAT H",
+  "rayon": ""
+ },
+ "2230964": {
+  "sales": "M3-T-KLN03 FITRIA ULFA",
+  "rayon": ""
+ },
+ "2231194": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2231195": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2231776": {
+  "sales": "M3-T-TA03 CHAERULLOH S",
+  "rayon": ""
+ },
+ "2232624": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
+ "2233488": {
+  "sales": "M3-T-TA09 RYAN W",
+  "rayon": ""
+ },
+ "2233618": {
+  "sales": "M3-TA02- RIZKY",
+  "rayon": ""
+ },
+ "2233901": {
+  "sales": "M3-T-TA03 CHAERULLOH S",
+  "rayon": ""
+ },
+ "2235067": {
+  "sales": "M3-T-KLN03 FITRIA ULFA",
+  "rayon": ""
+ },
+ "2235081": {
+  "sales": "M3-T-TA03 CHAERULLOH S",
+  "rayon": ""
+ },
+ "2235087": {
+  "sales": "M3-T-TA09 RYAN W",
+  "rayon": ""
+ },
+ "2235276": {
+  "sales": "M3-T-TOB09 DWI TIGANA",
   "rayon": ""
  },
  "2235385": {
   "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
   "rayon": "R01"
+ },
+ "2236038": {
+  "sales": "M3-T-TA06 AGUNG",
+  "rayon": ""
+ },
+ "2236073": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2236110": {
+  "sales": "M3-T-TOB09 DWI TIGANA",
+  "rayon": ""
+ },
+ "2236140": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2236401": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2236669": {
+  "sales": "M3-T-TA06 AGUNG",
+  "rayon": ""
+ },
+ "2236698": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
  },
  "2236715": {
   "sales": "M3-T-TOB01 AHMAD SETYAWAN",
@@ -675,12 +1503,84 @@
   "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
   "rayon": "R01"
  },
+ "2237196": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
  "2237235": {
   "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
   "rayon": "R06"
  },
+ "2237285": {
+  "sales": "M3-T-KLN03 FITRIA ULFA",
+  "rayon": ""
+ },
+ "2237289": {
+  "sales": "M3-T-KVTO-04 MIFAH NUR",
+  "rayon": ""
+ },
+ "2237841": {
+  "sales": "M3-T-TOB01 AHMAD SETYAWAN",
+  "rayon": ""
+ },
+ "2237842": {
+  "sales": "M3-T-TA06 AGUNG",
+  "rayon": ""
+ },
+ "2238141": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": "R05"
+ },
+ "2238334": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2238449": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2238459": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
  "2238485": {
   "sales": "M3-TOB04 ADE RACHMAT H",
+  "rayon": ""
+ },
+ "2239055": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2239059": {
+  "sales": "M3-T-KVTO-07 ANDIKA CIPTA",
+  "rayon": ""
+ },
+ "2239374": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2239387": {
+  "sales": "M3-T-KLN03 FITRIA ULFA",
+  "rayon": ""
+ },
+ "2239619": {
+  "sales": "M3-T-KVTO-04 MIFAH NUR",
+  "rayon": ""
+ },
+ "2240107": {
+  "sales": "M3-T-TA06 AGUNG",
+  "rayon": ""
+ },
+ "2240108": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
+ "2240116": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": ""
+ },
+ "2240151": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
   "rayon": ""
  },
  "2240487": {
@@ -689,6 +1589,26 @@
  },
  "2240607": {
   "sales": "M3-TOB04 ADE RACHMAT H",
+  "rayon": ""
+ },
+ "2241117": {
+  "sales": "M3-T-TA09 RYAN W",
+  "rayon": ""
+ },
+ "2241450": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
+ "2241747": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2241935": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": ""
+ },
+ "2242069": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
   "rayon": ""
  },
  "2242073": {
@@ -700,16 +1620,36 @@
   "rayon": ""
  },
  "2242075": {
-  "sales": "M3-T-TA11 ANDI SURYADI",
-  "rayon": "R06"
+  "sales": "M3-T-TOB01 AHMAD SETYAWAN",
+  "rayon": "R04"
  },
  "2242076": {
   "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
   "rayon": "R04"
  },
+ "2242176": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": "R03"
+ },
+ "2242202": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
  "2242281": {
   "sales": "M3-T-TOB09 DWI TIGANA",
   "rayon": "R03"
+ },
+ "2242282": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": ""
+ },
+ "2242283": {
+  "sales": "M3-T-TOB09 DWI TIGANA",
+  "rayon": ""
+ },
+ "2242606": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
  },
  "2242750": {
   "sales": "M3-T-TA07 ABDUL GOPUR",
@@ -719,9 +1659,65 @@
   "sales": "M3-T-TOB01 AHMAD SETYAWAN",
   "rayon": "R04"
  },
+ "2243107": {
+  "sales": "M3-T-TOB09 DWI TIGANA",
+  "rayon": "R02"
+ },
+ "2243108": {
+  "sales": "M3-T-TOB09 DWI TIGANA",
+  "rayon": ""
+ },
  "2243109": {
   "sales": "M3-T-TOB01 AHMAD SETYAWAN",
   "rayon": "R03"
+ },
+ "2243221": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2243283": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2243284": {
+  "sales": "M3-T-TA03 CHAERULLOH S",
+  "rayon": ""
+ },
+ "2243743": {
+  "sales": "M3-T-TKLN01 D VICTOR T",
+  "rayon": ""
+ },
+ "2243764": {
+  "sales": "M3-T-KLN03 FITRIA ULFA",
+  "rayon": ""
+ },
+ "2243780": {
+  "sales": "M3-T-TKLN05 MOCHAMMAD",
+  "rayon": ""
+ },
+ "2243798": {
+  "sales": "M3-T-TKLN01 D VICTOR T",
+  "rayon": ""
+ },
+ "2243899": {
+  "sales": "M3-T-TKLN05 MOCHAMMAD",
+  "rayon": ""
+ },
+ "2243916": {
+  "sales": "M3-T-TKLN01 D VICTOR T",
+  "rayon": ""
+ },
+ "2243969": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": "R04"
+ },
+ "2243972": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
+ "2244121": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
  },
  "2244128": {
   "sales": "M3-T-TKLN04 ILHAM",
@@ -739,16 +1735,40 @@
   "sales": "M3-T-TKLN01 D VICTOR T",
   "rayon": "R01"
  },
+ "2244226": {
+  "sales": "M3-T-TA03 CHAERULLOH S",
+  "rayon": ""
+ },
+ "2244227": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2244298": {
+  "sales": "M3-T-TOB09 DWI TIGANA",
+  "rayon": ""
+ },
  "2244300": {
   "sales": "M3-T-TKLN05 MOCHAMMAD",
   "rayon": "R05"
  },
  "2244658": {
   "sales": "M3-T-TA11 ANDI SURYADI",
-  "rayon": "R04"
+  "rayon": "R05"
  },
  "2244669": {
   "sales": "M3-TKLN03 D LIANA NUR",
+  "rayon": ""
+ },
+ "2244671": {
+  "sales": "M3-T-TKLN04 ILHAM",
+  "rayon": ""
+ },
+ "2244822": {
+  "sales": "M3-TKLN02 NON AKTIF",
+  "rayon": ""
+ },
+ "2245048": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
   "rayon": ""
  },
  "2245603": {
@@ -765,30 +1785,326 @@
  },
  "2245725": {
   "sales": "M3-T-TOB01 AHMAD SETYAWAN",
+  "rayon": "R02"
+ },
+ "2245884": {
+  "sales": "M3-T-TA09 RYAN W",
+  "rayon": ""
+ },
+ "2246043": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": "R06"
+ },
+ "2246078": {
+  "sales": "M3-T-TA03 CHAERULLOH S",
+  "rayon": ""
+ },
+ "2246080": {
+  "sales": "M3-T-TOB01 AHMAD SETYAWAN",
   "rayon": ""
  },
  "2246129": {
   "sales": "M3-T-TOB01 AHMAD SETYAWAN",
   "rayon": "R03"
  },
+ "2246203": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": ""
+ },
+ "2246411": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2246412": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2246526": {
+  "sales": "M3-T-TOB01 AHMAD SETYAWAN",
+  "rayon": ""
+ },
+ "2246562": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
  "2246593": {
   "sales": "M3-T-TKLN04 ILHAM",
   "rayon": ""
  },
+ "2246634": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2246656": {
+  "sales": "M3-T-TA03 CHAERULLOH S",
+  "rayon": ""
+ },
+ "2247034": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": ""
+ },
+ "2247048": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": "R02"
+ },
  "2247072": {
   "sales": "M3-TOB06 SUPRIONO",
+  "rayon": ""
+ },
+ "2247142": {
+  "sales": "M3-T-KLN03 FITRIA ULFA",
+  "rayon": ""
+ },
+ "2247180": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
+ "2247902": {
+  "sales": "M3-T-TOB09 DWI TIGANA",
   "rayon": ""
  },
  "2248286": {
   "sales": "M3-TOB06 SUPRIONO",
   "rayon": ""
  },
+ "2249514": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
+ "2249527": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2249528": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2249529": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2249755": {
+  "sales": "M3-T-TA03 CHAERULLOH S",
+  "rayon": ""
+ },
+ "2249757": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2250015": {
+  "sales": "M3-T-TOB01 AHMAD SETYAWAN",
+  "rayon": ""
+ },
+ "2250029": {
+  "sales": "M3-T-TA03 CHAERULLOH S",
+  "rayon": ""
+ },
  "2250041": {
   "sales": "M3-T-TOB09 DWI TIGANA",
   "rayon": "R03"
  },
+ "2250151": {
+  "sales": "M3-T-KVTO-01 ANDRI WIBOWO",
+  "rayon": ""
+ },
+ "2250153": {
+  "sales": "M3-T-KVTO-04 MIFAH NUR",
+  "rayon": ""
+ },
+ "2250157": {
+  "sales": "M3-T-TA06 AGUNG",
+  "rayon": ""
+ },
+ "2250367": {
+  "sales": "M3-T-KVTO-04 MIFAH NUR",
+  "rayon": ""
+ },
+ "2250469": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
+ "2250480": {
+  "sales": "M3-T-KVTO-04 MIFAH NUR",
+  "rayon": ""
+ },
+ "2250960": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2250980": {
+  "sales": "M3-T-KLN03 FITRIA ULFA",
+  "rayon": ""
+ },
+ "2251408": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2251409": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2251411": {
+  "sales": "M3-T-TA03 CHAERULLOH S",
+  "rayon": ""
+ },
+ "2251474": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": ""
+ },
+ "2251482": {
+  "sales": "M3-T-TA03 CHAERULLOH S",
+  "rayon": ""
+ },
+ "2251500": {
+  "sales": "M3-T-TA03 CHAERULLOH S",
+  "rayon": ""
+ },
+ "2251684": {
+  "sales": "M3-T-TA03 CHAERULLOH S",
+  "rayon": ""
+ },
+ "2251690": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
+ "2252589": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2252617": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2252618": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2252841": {
+  "sales": "M3-T-TA03 CHAERULLOH S",
+  "rayon": ""
+ },
+ "2252843": {
+  "sales": "M3-T-TA09 RYAN W",
+  "rayon": ""
+ },
  "2252963": {
   "sales": "M3-TA02- RIZKY",
+  "rayon": ""
+ },
+ "2252979": {
+  "sales": "M3-T-TA03 CHAERULLOH S",
+  "rayon": ""
+ },
+ "2253130": {
+  "sales": "M3-T-TOB01 AHMAD SETYAWAN",
+  "rayon": ""
+ },
+ "2253132": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
+ "2253147": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
+ "2253499": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
+ "2253879": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
+ "2253880": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
+ "2254644": {
+  "sales": "M3-T-KVTO-04 MIFAH NUR",
+  "rayon": ""
+ },
+ "2254645": {
+  "sales": "M3-T-KVTO-04 MIFAH NUR",
+  "rayon": ""
+ },
+ "2254646": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2255564": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2255785": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2256157": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
+ "2256158": {
+  "sales": "M3-T-TA09 RYAN W",
+  "rayon": ""
+ },
+ "2256168": {
+  "sales": "M3-T-TA11 ANDI SURYADI",
+  "rayon": ""
+ },
+ "2256288": {
+  "sales": "M3-T-TA07 ABDUL GOPUR",
+  "rayon": ""
+ },
+ "2258682": {
+  "sales": "M3-T-TA03 CHAERULLOH S",
+  "rayon": ""
+ },
+ "2258727": {
+  "sales": "M3-T-TA03 CHAERULLOH S",
+  "rayon": ""
+ },
+ "2259502": {
+  "sales": "M3-T-TKLN01 D VICTOR T",
+  "rayon": ""
+ },
+ "2259524": {
+  "sales": "M3-T-TKLN05 MOCHAMMAD",
+  "rayon": ""
+ },
+ "2259529": {
+  "sales": "M3-T-TKLN01 D VICTOR T",
+  "rayon": ""
+ },
+ "2259775": {
+  "sales": "M3-T-KVTO-01 ANDRI WIBOWO",
+  "rayon": ""
+ },
+ "2259784": {
+  "sales": "M3-T-TA09 RYAN W",
+  "rayon": ""
+ },
+ "2259806": {
+  "sales": "M3-T-TOB02 TAUFAN SAPUTRA",
+  "rayon": "R04"
+ },
+ "2260222": {
+  "sales": "M3-T-TA09 RYAN W",
+  "rayon": ""
+ },
+ "2260314": {
+  "sales": "M3-T-TKLN01 D VICTOR T",
+  "rayon": ""
+ },
+ "2260334": {
+  "sales": "M3-PENJUALAN KANTOR (TO)",
+  "rayon": ""
+ },
+ "2260343": {
+  "sales": "M3-T-TKLN01 D VICTOR T",
+  "rayon": ""
+ },
+ "2260641": {
+  "sales": "M3-T-TKLN01 D VICTOR T",
   "rayon": ""
  }
 }

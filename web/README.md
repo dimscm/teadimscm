@@ -5,8 +5,25 @@ produk**, dan tiap baris = satu outlet dengan target bulan berjalan, realisasi
 mingguan, kekurangan, serta achievement-nya.
 
 Periode yang sedang tampil: **Desember 2026 (W48–W52, 5 minggu)**, realisasi
-W48 berjalan — 5 produk / 134 outlet bersalesman, dari file resmi
-`MONITORING_IKAT_TARGET_Q4.2026_JAKTIM_DAN_BEKASI_W48.xlsx`.
+sampai W51 berjalan — 5 produk / 199 outlet bersalesman, dari
+`DATA_PENTING_DIMAS_revisi.xlsx` (form DIMAS, seluruh outlet JUP JAKTIM).
+
+> **File 16 Des direvisi.** Form DIMAS masih membawa dua kesalahan yang sama
+> dengan TARGET_DIMAS_DES: pembagi rata-rata mingguan LM 1500+330 `CR5` = 4
+> (Desember 5 minggu), dan rumus cashback sederhana
+> `IF(AND(zona>0, zona>=zona_target-1))` di kelima sheet ikat. Revisi hanya
+> mengubah `CR5` (4 → 5) dan 162 sel rumus cashback menjadi rumus resmi
+> (tabel di bawah), lalu memperbarui 59 angka turunan; sheet lain tidak
+> berubah. Dampaknya hanya di LM 1500+330: RIFAI AGEN 0 → Rp 2.140.000 dan
+> CV.CEMERLANG 0 → Rp 270.000 (turun 2 zona, dibolehkan), FIONA YUNITA
+> Rp 3.170.000 → Rp 2.700.000 dan TIMUR JAYA Rp 1.493.600 → Rp 1.331.900
+> (zona turun satu setelah pembagi benar). Web cocok 199/199.
+>
+> **Salesman.** Kolom SALESMAN+RAYON di sheet IKAT resmi disimpan ke
+> `salesman_outlet.json` dan menang atas riwayat. Sheet S7K/KOPIKAP/ASPEN
+> (tanpa RAYON) memakai master outlet lama — 13 outlet di sana masih tertulis
+> salesman lama atau "TOB05 NON AKTIF" — jadi hanya mengisi outlet yang belum
+> dikenal (mis. SINAR BARU → ANDI, AIR MURNI → AHMAD).
 
 > **Program Desember.** Tiap sheet Desember membawa tabel strata sendiri
 > (TPH AP 9356, Nipis Madu AP 9057); pembaca memakainya dan melaporkan bila
@@ -27,7 +44,7 @@ W48 berjalan — 5 produk / 134 outlet bersalesman, dari file resmi
 >
 > Rumus `IF(zona_final >= zona_target - 1)` di file `TARGET_DIMAS_DES` adalah
 > versi sederhana (tanpa pengecualian ACH, batas 1 untuk semua) dan tidak
-> dipakai lagi. Dengan aturan resmi, cashback model cocok 134/134 dengan kantor.
+> dipakai lagi. Dengan aturan resmi, cashback model cocok 134/134 dengan file resmi W48.
 >
 > **Kolom SALESMAN / RAYON.** File resmi punya kolom salesman per outlet;
 > pembaca memakainya bila ada (outlet tanpa salesman dilewati) dan baru jatuh
