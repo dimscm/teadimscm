@@ -5,8 +5,15 @@ produk**, dan tiap baris = satu outlet dengan target bulan berjalan, realisasi
 mingguan, kekurangan, serta achievement-nya.
 
 Periode yang sedang tampil: **Desember 2026 (W48–W52, 5 minggu)**, realisasi
-sampai W51 berjalan — 5 produk / 199 outlet bersalesman, dari
-`DATA_PENTING_DIMAS_revisi.xlsx` (form DIMAS, seluruh outlet JUP JAKTIM).
+sampai W52 berjalan — 5 produk / 199 outlet bersalesman, dari
+`DATA_PENTING_DIMAS_revisi.xlsx` (form DIMAS 23 Des, seluruh outlet JUP JAKTIM).
+
+> **File 23 Des direvisi dengan cara yang sama** (form masih membawa `CR5` = 4
+> dan rumus cashback sederhana): 162 rumus + `CR5`, 74 angka turunan, hanya
+> di LM 1500+330. EKA JAYA 0 → Rp 480.000 (turun 2 zona, dibolehkan); RIFAI
+> AGEN, CV.CEMERLANG, FIONA YUNITA, TIMUR JAYA turun satu zona setelah
+> pembagi benar; TANGAYA AAN Rp 150.000 → 0 (400 crt, belum masuk zona E =
+> 500 crt sebulan). Web cocok 199/199.
 
 > **File 16 Des direvisi.** Form DIMAS masih membawa dua kesalahan yang sama
 > dengan TARGET_DIMAS_DES: pembagi rata-rata mingguan LM 1500+330 `CR5` = 4
